@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Be My Valentine ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    padding: 20px;
+    margin-top: 70px;
+}
+
+h1 {
+    font-size: 2.2em;
+    margin-bottom: 10px;
+}
+
+#countdown {
+    font-size: 1em;
+    margin-bottom: 25px;
+    opacity: 0.9;
+}
+
+.buttons {
+    position: relative;
+    height: 220px;
+}
+
+button {
+    padding: 18px 25px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 50px;
+    width: 75%;
+    max-width: 260px;
+    margin: 10px auto;
+    display: block;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#yesBtn {
+    background: white;
+    color: #ff4d6d;
+    font-weight: bold;
+}
+
+#noBtn {
+    background: #ff4d6d;
+    color: white;
+    position: absolute;
+}
+
+#message {
+    display: none;
+    margin-top: 30px;
+    font-size: 1.7em;
+    animation: popIn 0.6s ease forwards;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.heart {
+    position: absolute;
+    animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-800px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Will you be my Valentine? 💖</h1>
+    <div id="countdown"></div>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes 💕</button>
+        <button id="noBtn">No 😢</button>
+    </div>
+
+    <div id="message">
+        I knew you’d say yes, wi doudou 💞<br>
+        I love you, see you soon 😘
+    </div>
+</div>
+
+<script>
+// ❤️ Countdown
+function updateCountdown() {
+    const now = new Date();
+    const year = now.getFullYear();
+    let valentines = new Date(year, 1, 14);
+
+    if (now > valentines) {
+        valentines = new Date(year + 1, 1, 14);
+    }
+
+    const diff = valentines - now;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / 1000 / 60) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("countdown").innerHTML =
+        `⏳ ${days}d ${hours}h ${minutes}m ${seconds}s until Valentine's Day`;
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// 😈 Moving No Button (Touch Optimized)
+const noBtn = document.getElementById("noBtn");
+
+function moveNoButton() {
+    const x = Math.random() * (window.innerWidth - 160);
+    const y = Math.random() * (window.innerHeight - 160);
+    noBtn.style.left = `${x}px`;
+    noBtn.style.top = `${y}px`;
+}
+
+noBtn.addEventListener("touchstart", moveNoButton);
+noBtn.addEventListener("click", moveNoButton);
+
+// 💕 Yes Button
+document.getElementById("yesBtn").addEventListener("click", () => {
+    document.getElementById("message").style.display = "block";
+    launchHearts();
+});
+
+// 💖 Floating Hearts + Confetti Effect
+function launchHearts() {
+    for (let i = 0; i < 100; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = Math.random() > 0.5 ? "💖" : "💘";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = window.innerHeight + "px";
+        heart.style.fontSize = (Math.random() * 25 + 20) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 4000);
+    }
+}
+</script>
+
+</body>
+</html>
